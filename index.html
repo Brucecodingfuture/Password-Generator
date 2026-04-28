@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Password Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="password-generator">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-icon">
+                    <i class="ri-shield-keyhole-line"></i>
+                </div>
+                <h1 class="title">Password Generator</h1>
+                <p class="subtitle">Generate secure, random passwords instantly</p>
+            </div>
+
+            <!-- Password Display -->
+            <div class="password-display">
+                <div class="password-field">
+                    <input 
+                        type="text" 
+                        id="passwordOutput" 
+                        class="password-output" 
+                        placeholder="Your password will appear here" 
+                        readonly
+                    >
+                    <div class="password-actions">
+                        <button class="action-btn" id="copyBtn" title="Copy to clipboard">
+                            <i class="ri-file-copy-line"></i>
+                            <span class="tooltip">Copy</span>
+                        </button>
+                        <button class="action-btn" id="refreshBtn" title="Generate new password">
+                            <i class="ri-refresh-line"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="copy-notification" id="copyNotification">
+                    <i class="ri-checkbox-circle-line"></i> Copied to clipboard!
+                </div>
+            </div>
+
+            <!-- Password Strength Meter -->
+            <div class="strength-section">
+                <div class="strength-header">
+                    <span class="strength-label">Password Strength</span>
+                    <span class="strength-text" id="strengthText">No Password</span>
+                </div>
+                <div class="strength-meter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="strength-requirements" id="strengthRequirements">
+                    <div class="requirement" data-req="length">
+                        <i class="ri-close-circle-line"></i>
+                        <span>At least 12 characters</span>
+                    </div>
+                    <div class="requirement" data-req="uppercase">
+                        <i class="ri-close-circle-line"></i>
+                        <span>Uppercase letters</span>
+                    </div>
+                    <div class="requirement" data-req="lowercase">
+                        <i class="ri-close-circle-line"></i>
+                        <span>Lowercase letters</span>
+                    </div>
+                    <div class="requirement" data-req="numbers">
+                        <i class="ri-close-circle-line"></i>
+                        <span>Numbers</span>
+                    </div>
+                    <div class="requirement" data-req="symbols">
+                        <i class="ri-close-circle-line"></i>
+                        <span>Special characters</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Options -->
+            <div class="configuration">
+                <!-- Password Length -->
+                <div class="config-section">
+                    <div class="config-header">
+                        <div class="config-title">
+                            <i class="ri-ruler-line"></i>
+                            <span>Password Length</span>
+                        </div>
+                        <div class="length-display">
+                            <span class="length-value" id="lengthValue">16</span>
+                            <span>characters</span>
+                        </div>
+                    </div>
+                    <div class="slider-container">
+                        <input 
+                            type="range" 
+                            id="lengthSlider" 
+                            class="slider" 
+                            min="8" 
+                            max="64" 
+                            value="16" 
+                            step="1"
+                        >
+                        <div class="slider-labels">
+                            <span>8</span>
+                            <span>20</span>
+                            <span>32</span>
+                            <span>44</span>
+                            <span>64</span>
+                        </div>
+                    </div>
+                    <div class="quick-lengths">
+                        <button class="quick-btn" data-length="12">12</button>
+                        <button class="quick-btn" data-length="16">16</button>
+                        <button class="quick-btn" data-length="24">24</button>
+                        <button class="quick-btn" data-length="32">32</button>
+                        <button class="quick-btn" data-length="48">48</button>
+                        <button class="quick-btn" data-length="64">64</button>
+                    </div>
+                </div>
+
+                <!-- Character Types -->
+                <div class="config-section">
+                    <div class="config-title">
+                        <i class="ri-settings-line"></i>
+                        <span>Character Types</span>
+                    </div>
+                    <div class="options-grid">
+                        <label class="option-item">
+                            <input type="checkbox" id="uppercase" checked>
+                            <div class="option-card">
+                                <div class="option-icon">
+                                    <i class="ri-font-size"></i>
+                                </div>
+                                <div class="option-info">
+                                    <span class="option-name">Uppercase</span>
+                                    <span class="option-chars">ABC...</span>
+                                </div>
+                                <div class="checkbox-custom">
+                                    <i class="ri-check-line"></i>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="option-item">
+                            <input type="checkbox" id="lowercase" checked>
+                            <div class="option-card">
+                                <div class="option-icon">
+                                    <i class="ri-font-size-2"></i>
+                                </div>
+                                <div class="option-info">
+                                    <span class="option-name">Lowercase</span>
+                                    <span class="option-chars">abc...</span>
+                                </div>
+                                <div class="checkbox-custom">
+                                    <i class="ri-check-line"></i>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="option-item">
+                            <input type="checkbox" id="numbers" checked>
+                            <div class="option-card">
+                                <div class="option-icon">
+                                    <i class="ri-numbers-line"></i>
+                                </div>
+                                <div class="option-info">
+                                    <span class="option-name">Numbers</span>
+                                    <span class="option-chars">123...</span>
+                                </div>
+                                <div class="checkbox-custom">
+                                    <i class="ri-check-line"></i>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="option-item">
+                            <input type="checkbox" id="symbols" checked>
+                            <div class="option-card">
+                                <div class="option-icon">
+                                    <i class="ri-braces-line"></i>
+                                </div>
+                                <div class="option-info">
+                                    <span class="option-name">Symbols</span>
+                                    <span class="option-chars">!@#...</span>
+                                </div>
+                                <div class="checkbox-custom">
+                                    <i class="ri-check-line"></i>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Advanced Options -->
+                <div class="config-section">
+                    <div class="config-title">
+                        <i class="ri-equalizer-line"></i>
+                        <span>Advanced Options</span>
+                    </div>
+                    <div class="advanced-options">
+                        <label class="toggle-item">
+                            <div class="toggle-info">
+                                <i class="ri-contrast-drop-2-line"></i>
+                                <span>Avoid Similar Characters</span>
+                                <span class="toggle-hint">Exclude: 1, l, I, 0, O</span>
+                            </div>
+                            <input type="checkbox" id="avoidSimilar">
+                            <div class="toggle-switch"></div>
+                        </label>
+
+                        <label class="toggle-item">
+                            <div class="toggle-info">
+                                <i class="ri-forbid-line"></i>
+                                <span>No Duplicate Characters</span>
+                                <span class="toggle-hint">Each character appears once</span>
+                            </div>
+                            <input type="checkbox" id="noDuplicates">
+                            <div class="toggle-switch"></div>
+                        </label>
+
+                        <label class="toggle-item">
+                            <div class="toggle-info">
+                                <i class="ri-building-line"></i>
+                                <span>Begin with Letter</span>
+                                <span class="toggle-hint">Password starts with a letter</span>
+                            </div>
+                            <input type="checkbox" id="beginWithLetter">
+                            <div class="toggle-switch"></div>
+                        </label>
+
+                        <label class="toggle-item">
+                            <div class="toggle-info">
+                                <i class="ri-code-line"></i>
+                                <span>Include Brackets Only</span>
+                                <span class="toggle-hint">() [] {} &lt;&gt;</span>
+                            </div>
+                            <input type="checkbox" id="bracketsOnly">
+                            <div class="toggle-switch"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button class="generate-btn" id="generateBtn">
+                <i class="ri-flashlight-line flash-icon"></i>
+                Generate Password
+                <i class="ri-arrow-right-line arrow-icon"></i>
+            </button>
+
+            <!-- Password History -->
+            <div class="history-section" id="historySection">
+                <div class="history-header">
+                    <div class="config-title">
+                        <i class="ri-history-line"></i>
+                        <span>Password History</span>
+                    </div>
+                    <div class="history-stats">
+                        <span class="history-count" id="historyCount">0</span>
+                        <span>generated</span>
+                    </div>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">
+                        <i class="ri-time-line"></i>
+                        <span>No passwords generated yet</span>
+                    </div>
+                </div>
+                <button class="clear-history-btn" id="clearHistoryBtn">
+                    <i class="ri-delete-bin-line"></i>
+                    Clear History
+                </button>
+            </div>
+
+            <!-- Password Info -->
+            <div class="info-section">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="ri-shield-check-line"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-value" id="entropy">0</span>
+                            <span class="info-label">Bits of Entropy</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="ri-timer-line"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-value" id="crackTime">-</span>
+                            <span class="info-label">Time to Crack</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="ri-sparkling-line"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-value" id="uniqueChars">0</span>
+                            <span class="info-label">Unique Characters</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
